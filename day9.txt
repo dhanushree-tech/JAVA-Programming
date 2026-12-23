@@ -1,0 +1,436 @@
+16/12/2026    WEDNESDAY
+----------------------------------linked hashset-------------------------------------------------------------------
+import java.util.*;
+class Main {
+public static void main(String[] args) {
+LinkedHashSet<String> names = new LinkedHashSet<>();
+names.add("Arun");
+names.add("Bala");
+names.add("Charan");
+names.add("Arun"); // Duplicate
+names.add("David");
+System.out.println(names);
+for(String s:names)
+System.out.print(s+ " ");
+}
+}
+op:
+[Arun, Bala, Charan, David]
+Arun Bala Charan David 
+-------------------------------------------class instantiation-----------------------------------------------------
+
+class Emp
+{
+
+}
+class Main
+{
+public static void main(String args[])
+{
+Emp e=new Emp(); // e - reference variable
+System.out.println(e);
+Emp e1=new Emp();
+System.out.println(e1);
+}
+}
+op:
+
+
+class Emp
+{
+
+}
+class Main
+{
+public static void main(String args[])
+{
+Emp e=new Emp(); // e - reference variable
+System.out.println(e);
+Emp e1=new Emp();
+System.out.println(e1);
+}
+}
+
+Emp@1dbd16a6
+Emp@7ad041f3
+------------------------------------------------------------------------------------------
+class Emp
+{
+int empno=1012;
+String empname="dhanu";
+}
+class Main
+{
+public static void main(String args[])
+{
+  Emp e= new Emp();
+  System.out.println(e);
+  System.out.println(e.empno);
+  System.out.println(e.empname);
+  System.out.println(e);
+  System.out.println(new Emp().empno);
+  System.out.println(new Emp().empname);
+  System.out.println(new Emp());
+  System.out.println(new Emp());
+}
+}
+}
+op:
+
+Emp@1dbd16a6
+1012
+dhanu
+Emp@1dbd16a6
+1012
+dhanu
+Emp@7ad041f3
+Emp@251a69d7
+-------------------------------------constructor---------------------------------------------------------
+the method name and the class name are same ,then it is called as constructor
+
+class Emp
+{
+int empno;
+String empname;
+public Emp(){
+  System.out.println("From default Conctructor");
+}
+
+public Emp(int empno,String empname){
+this.empno=empno;
+this.empname=empname;
+}
+void display(){
+  System.out.println(empno);
+   System.out.println(empname);
+}
+}
+class Main
+{
+public static void main(String args[])
+{
+  Emp e= new Emp();
+  e=new Emp(1012,"dhanu");
+  e.display();
+}
+op:
+From default Conctructor
+1012
+dhanu
+
+------------------------------------static----------------------------------------------------------------
+class Main{
+  static int i=100;
+  static void meth()//user defined method
+{
+    System.out.println("i is : "+i);
+  }
+  static{
+    System.out.println("Static block");    
+  }
+  public static void main(String[]args){
+    meth();
+  }
+}
+op:
+Static block
+i is : 100
+
+----------------------------------------------------------------------------------------------------
+class Main
+{
+ static int i ;
+ static String j;
+public static void main(String args[]) // predefined static method
+{
+
+System.out.println(" Default i value: " + i);
+
+System.out.println(" Default j value: " + j);
+}
+}
+op:
+ Default i value: 0
+ Default j value: null
+-------------------------------------types of constructor-----------------------------------------------------
+class Emp{
+
+  public Emp() //step3
+  {
+    this(1012,"Dhanu");
+    System.out.println("From default constructor");
+  }  
+  public Emp(int eno,String ename) //step4
+  {
+    this(200000);
+     System.out.println("Emp No : " +eno); //step6
+    System.out.println("Emp Name : " +ename);
+   
+  }
+  public Emp(int sal) //step5
+  {
+   
+    System.out.println("Salary : " +sal);  
+  }}
+  class Main
+{
+ 
+public static void main(String args[]) // step1
+{
+
+Emp e= new Emp();//step2
+
+}
+}
+op:
+Salary : 200000
+Emp No : 1012
+Emp Name : Dhanu
+From default constructor
+
+-----------------------------------------bank project--------------------------------------------------
+import java.util.*;
+
+
+class AtmConstructor
+{
+static ATM d;
+static int n,P=0;
+
+static void options()
+{
+System.out.println("\n\t Select One Option : \n\t 1. Deposit \n\t 2. Withdraw  \n\t 3. Balance \n\t 4. Quit");
+Scanner sc=new Scanner(System.in);
+n=sc.nextInt();
+
+if(n==1)
+{
+System.out.print("\nEnter Amount to Deposit  :  ");
+P=sc.nextInt();
+d=new ATM(P,'D');
+options();
+}
+else if(n==2)
+{
+System.out.print("\nEnter Amount to Withdraw : ");
+P=sc.nextInt();
+d=new ATM(P,'W');
+options();
+}
+
+else if(n==3)
+{
+d=new ATM('B');
+options();
+}
+
+else if(n==4)
+{
+System.exit(0);
+}
+}
+
+public static void main(String args[])
+{
+ATM d;
+Scanner sc=new Scanner(System.in);
+
+d=new ATM();
+
+System.out.print("\nEnter Principle Amount  : ");
+P=sc.nextInt();
+d=new ATM(P);
+
+options();
+}
+}
+class ATM
+{
+static int p;
+public ATM()
+{ 
+System.out.print("Welcome Ur Name .... "); 
+}
+
+public ATM(int p)
+{ 
+ this.p=p; 
+}
+
+
+public ATM(int Amt,char T)
+{
+if(T=='W')
+{
+this.p=this.p-Amt;
+System.out.println("You have Withdrawn : " + Amt + " Rs/-");
+}
+else if(T=='D')
+{
+this.p=this.p+Amt;
+System.out.println("You have Deposited: " + Amt + " Rs/-");
+}
+}
+public ATM(char T)
+{
+System.out.println("Balance Amount is : " + this.p);
+}
+}
+
+
+op:
+Welcome Ur Name .... 
+Enter Principle Amount  : 500000
+
+	 Select One Option : 
+	 1. Deposit 
+	 2. Withdraw  
+	 3. Balance 
+	 4. Quit
+1
+
+Enter Amount to Deposit  :  9500
+You have Deposited: 9500 Rs/-
+
+	 Select One Option : 
+	 1. Deposit 
+	 2. Withdraw  
+	 3. Balance 
+	 4. Quit
+3
+Balance Amount is : 509500
+
+	 Select One Option : 
+	 1. Deposit 
+	 2. Withdraw  
+	 3. Balance 
+	 4. Quit
+2
+
+Enter Amount to Withdraw : 2500
+You have Withdrawn : 2500 Rs/-
+
+	 Select One Option : 
+	 1. Deposit 
+	 2. Withdraw  
+	 3. Balance 
+	 4. Quit
+3
+Balance Amount is : 507000
+
+	 Select One Option : 
+	 1. Deposit 
+	 2. Withdraw  
+	 3. Balance 
+	 4. Quit
+4
+--------------------------------------------------------------------------------------
+
+class Emp
+{
+String ename;
+int sal;
+
+public Emp(String ename, int sal) // two parameter co
+{
+this.ename = ename;
+this.sal = sal;
+}
+public Emp(Emp obj) // constr parameter
+{
+ename = "Mr. " + obj.ename; 
+sal = obj.sal + 5000;
+}
+void showData()
+{
+System.out.println("Emp Name:"+ename); System.out.println("Salary:"+sal);
+}
+}
+public class Main{
+public static void main(String[] args)
+{
+
+Emp e1 = new Emp("ABC", 150000);
+e1.showData();
+Emp e2 = new Emp(e1); 
+e2.showData();
+}
+}
+
+op:
+
+class Emp
+{
+String ename;
+int sal;
+
+public Emp(String ename, int sal) // two parameter co
+{
+this.ename = ename;
+this.sal = sal;
+}
+…public class Main{
+public static void main(String[] args)
+{
+
+Emp e1 = new Emp("ABC", 150000);
+e1.showData();
+Emp e2 = new Emp(e1); 
+e2.showData();
+}
+}
+892 ms
+Emp Name:ABC
+Salary:150000
+Emp Name:Mr. ABC
+Salary:155000
+
+
+----------------------------------------leetcode 304--------------------------------
+class NumMatrix {
+    int res[][];
+    public NumMatrix(int[][] matrix) {
+        int rows=matrix.length;
+        int cols=matrix[0].length;
+        res= new int[rows+1][cols+1];
+        for(int i=1;i<=rows;i++){
+            for (int j=1;j<=cols;j++){
+                res[i][j]=matrix[i-1][j-1]+ res[i-1][j]+ res[i][j-1]-res[i-1][j-1];
+            }
+        }
+    }
+    
+    public int sumRegion(int row1, int col1, int row2, int col2) {
+       return res[row2+1][col2+1]-res[row1][col2+1]-res[row2+1][col1]+res[row1][col1]; 
+    }
+}
+------------------------------------leetcode1472--------------------------------------------------------------
+class BrowserHistory {
+    ArrayList<String> history;
+    int cur;
+    public BrowserHistory(String homepage) {
+        history =new ArrayList<>();
+        history.add(homepage);
+        cur=0;
+    }
+    
+    public void visit(String url) {
+        while(history.size()>cur+1){
+            history.remove(history.size()-1);
+        }
+        history.add(url);
+        cur++;
+    }
+    
+    public String back(int steps) {
+        cur=Math.max(0,cur-steps);
+        return history.get(cur);
+    }
+    
+    public String forward(int steps) {
+        cur=Math.min(history.size()-1,cur+steps);
+           return history.get(cur);
+    }
+}
+
+----------------------------------------------------------------------------------------------------------------------------

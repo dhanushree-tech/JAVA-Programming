@@ -1,0 +1,366 @@
+15 /12/2026          Tuesday
+--------------------------------------------------------------------------------------------
+https://tinyurl.com/lmansys
+  username : Register no.
+Password : Ngp@2026
+
+----------------------------streams---------------------------------------
+import java.util.Arrays;
+class Main {
+    public static void main(String[] args) {
+        int arr[] = {10,20,30,40,50};
+        Arrays.stream(arr).forEach(System.out::println);
+ 
+    }
+}
+op:
+
+10
+20
+30
+40
+50
+------------------------------------IntStream------------------------------------------------------------
+import java.util.Arrays;
+import java.util.stream.IntStream; // java,util,stream --packages,IntStream-predefined class
+
+class Main {
+    public static void main(String[] args) {
+        int arr[] = IntStream.range(1,50).toArray();
+        System.out.print(Arrays.toString(arr));
+        Arrays.stream(arr).forEach(System.out::print);
+ 
+    }
+}
+// :: -- scope resolution operator .Always it used before method name
+
+----------------------------------Generate numbers dynamically-------------------------------------------------------------
+
+
+import java.util.Arrays;
+import java.util.stream.IntStream; // java,util,stream --packages,IntStream-predefined class
+
+class Main {
+    public static void main(String[] args) {
+        int arr[] = IntStream.range(1,50).toArray();
+        System.out.println(Arrays.toString(arr));
+ 
+ 
+    }
+}
+// :: -- scope resolution operator .Always it used before method name
+
+op:
+
+[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49]
+
+-------------------------------to generate only even numbers-------------------------------------------------------------
+import java.util.Arrays;
+import java.util.stream.IntStream; // java,util,stream --packages,IntStream-predefined class
+
+class Main {
+    public static void main(String[] args) {
+        int arr[] = IntStream.range(1,50).toArray();
+        int res[] = Arrays.stream(arr).filter(n->n%2==0).toArray();
+        System.out.println(Arrays.toString(res));
+ 
+ 
+    }
+}
+// :: -- scope resolution operator .Always it used before method name
+op:
+[2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48]
+
+---------------------------------sum of numbers in a array-----------------------------------------------------------
+import java.util.Arrays;
+import java.util.stream.IntStream; // java,util,stream --packages,IntStream-predefined class
+
+class Main {
+    public static void main(String[] args) {
+        int arr[] = IntStream.range(1,10).toArray();
+        int sum = Arrays.stream(arr).sum();
+        System.out.println("SUm is : " +sum);
+ 
+    }
+}
+op:
+SUm is : 45
+
+--------------------------------------------------------------------------------------------------------
+import java.util.Arrays;
+import java.util.stream.IntStream; // java,util,stream --packages,IntStream-predefined class
+
+class Main {
+    public static void main(String[] args) {
+ 
+        System.out.println("Sum is : " +Arrays.stream(IntStream.range(1,10).toArray()).sum());
+
+        System.out.println("Max is : " +Arrays.stream(IntStream.range(1,10).toArray()).max().getAsInt());
+ 
+    }
+}
+op:
+Sum is : 45
+Max is : 9
+------------------------------------------------------------------------------------------------------------------------------
+
+import java.util.Arrays;
+import java.util.stream.IntStream; // java,util,stream --packages,IntStream-predefined class
+
+class Main {
+    public static void main(String[] args) {
+ 
+    int[] arr={2,3,4,6,5,7,8};
+        Arrays.stream(arr).map(n-> n*n).forEach(System.out::println);
+    }
+}
+// map used to transform each element into a new value
+
+op:
+4
+9
+16
+36
+25
+49
+64
+
+------------------------------------------------------------------------------------------------------------------------------
+import java.util.Arrays;
+import java.util.stream.*; // java,util,stream --packages,IntStream-predefined class
+
+class Main {
+    public static void main(String[] args) {
+ 
+    int[] arr={-2,3,4,-6,5,-7,8};
+    Arrays.stream(arr).map(n-> Math.abs(n)).forEach(e->System.out.print(e+" "));
+    }
+}
+// map used to transform each element into a new value
+op:
+2 3 4 6 5 7 8
+----------------------------------leetcode 347----------------------------------------------------------------
+class Solution {
+    public int[] topKFrequent(int[] nums, int k) {
+     HashMap<Integer,Integer>  map=new HashMap<>();
+     for(int n:nums){
+        map.put(n,map.getOrDefault(n,0)+1);
+     }
+     List <Integer> lst = new ArrayList<>(map.keySet());
+     lst.sort((a,b)->map.get(b)-map.get(a));
+     int res []= new int[k];
+     for(int i=0;i<k;i++)
+     res[i] = lst.get(i);
+     return res;
+    }
+}
+----------------------------------------leetcode 1365--------------------------------------------------------------------
+class Solution {
+    public int[] smallerNumbersThanCurrent(int[] nums) {
+        int res[]=Arrays.stream(nums).map( n->(int)Arrays.stream(nums).filter(x->x<n).count()).toArray();
+        return res;
+
+    }
+}
+
+---------------------------------------leetcode  1295-------------------------------------------------------------
+
+class Solution {
+    public int findNumbers(int[] nums) {
+        return(int) Arrays.stream(nums).filter(n->String.valueOf(n).length()%2==0).count();
+    }
+}
+-----------------------------------------leetcode 414-----------------------------------------------------------
+class Solution {
+    public int thirdMax(int[] nums) {
+       int [] res= Arrays.stream(nums).distinct().sorted().toArray();
+       if(res.length<3)
+       return res[res.length-1];
+
+       return res[res.length-3];
+    }
+}
+-----------------------------------------oops    class--------------------------------------------------------------
+class Emp{
+    void display()
+        {
+        System.out.println("From method");
+        }
+}
+
+class Main {
+    public static void main(String[] args) {
+ 
+    Emp e= new Emp();
+        e.display();
+    }
+}
+
+op:
+From method
+-----------------------------------------------------------------------------------------------------------------------
+class Emp{
+    int eno,sal;//instance variable
+    String ename;//instance variable
+    void input(int e,int s,String na){
+        eno=e;
+        sal=s;
+        ename=na;
+    }
+    void display()
+        {
+        System.out.println("Emp no : " +eno);
+        System.out.println("Emp Sal : " +sal);
+        System.out.println("Emp Name: " +ename);
+        }
+}
+
+class Main {
+    public static void main(String[] args) {
+ 
+    Emp e= new Emp();
+        e.input(001,200000,"Arulneethi");
+        e.display();
+    }
+}
+
+op:
+Emp no : 1
+Emp Sal : 200000
+Emp Name: Arulneethi
+-----------------------------------------------------application--------------------------------------------------------------
+import java.util.Scanner;
+class Emp{
+    int eno,sal;//instance variable
+    String ename;//instance variable
+    void input(int e,int s,String na){
+        eno=e;
+        sal=s;
+        ename=na;
+    }
+    void display()
+        {
+        System.out.println("Emp no : " +eno);
+        System.out.println("Emp Sal : " +sal);
+        System.out.println("Emp Name: " +ename);
+        }
+}
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc= new Scanner(System.in);
+     System.out.print("Enter No: ");
+     int no=sc.nextInt();
+     Emp e[] =new Emp[no]; // new
+     for(int i = 0 ;i<no;i++) {
+        System.out.print("Enter Name : ");
+        String na = sc.nextLine();
+        System.out.print("Enter RegNo : ");
+        int r=sc.nextInt();
+        System.out.print("Enter Salary : ");
+        int s=sc.nextInt();
+ 
+        e[i] = new Emp();
+        e[i].input(r,s,na);
+        sc.nextLine();
+}
+        for(int i=0;i<no;i++)
+            e[i].display();
+ 
+}
+}
+
+op:
+---------------------------------------
+https://tinyurl.com/lmansys
+  username : Register no.
+Password : Ngp@2026
+-----------------------------------------------------leetcode 1603----------------------------------------------------------------
+
+class ParkingSystem {
+    int big,medium,small;
+    public ParkingSystem(int big, int medium, int small)
+    {
+        this.big=big;
+        this.medium= medium;
+        this.small= small;
+    }
+    
+    public boolean addCar(int carType)
+    {
+       if(carType== 1 && big > 0 )
+{
+big--;
+return true;
+}
+if(carType==2 && medium>0)
+{
+medium--;
+return true;
+}
+if(carType==3 && small>0)
+{
+small--;
+return true;
+}
+return false;
+}
+
+    
+}
+---------------------------------------------------leetcode 705------------------------------------------------------------------
+class MyHashSet {
+    boolean[] set;
+    public MyHashSet() {
+        set = new boolean[1000001];
+    }
+    
+    public void add(int key) {
+        set[key]=true;   
+    }
+    
+    public void remove(int key) {
+        set[key]=false;
+    }
+    
+    public boolean contains(int key) {
+        return set[key];
+    }
+}
+---------------------------------------------------leetcode 706-------------------------------------------------------------------------------------------
+class MyHashMap {
+    int[] arr;
+    public MyHashMap() {
+        arr= new int[1000001];
+        for(int i=0;i<arr.length;i++)
+        arr[i]=-1;
+    }
+    
+    public void put(int key, int value) {
+        arr[key]=value;
+    }
+    
+    public int get(int key) {
+        return arr[key];
+    }
+    
+    public void remove(int key) {
+        arr[key]=-1;
+    }
+}
+
+--------------------------------------------------leetcode -303----------------------------------------------------------------------
+class NumArray {
+     int [] nums;
+    public NumArray(int[] nums) {
+        this.nums=nums;
+    }
+    
+    public int sumRange(int left, int right) {
+        int sum=0;
+        for(int i=left;i<=right;i++)
+        sum=sum+nums[i];
+        return sum;
+    }
+}
+------------------------------------------------------------------------------------------------------------------------------

@@ -1,0 +1,110 @@
+17/12/2026             THURSDAY
+---------------------------------------class----------------------------------------------
+class Emp{
+  void display(){
+    System.out.println("From method");
+  }
+}
+
+class Main{
+  public static void main(String []args){
+    Emp e = new Emp();
+    e.display();
+      }
+}
+op:
+From method
+---------------------------------------abstract class------------------------------------------------------
+it cannot be instantiated
+abstract class Emp{
+  void display(){
+    System.out.println("From method");
+  }
+}
+class Manager extends Emp{}
+class Main{
+  public static void main(String []args){
+    Manager e = new Manager();
+    e.display();
+      }
+}
+op:
+From method
+----------------------------------------------------------------------------------------------------
+class Emp{
+  private static  Emp e = new Emp();
+  public static Emp getReference()
+  {
+    System.out.println("Reference : "+e);
+    return e;
+  }protected static void method(){
+    System.out.println("Method for singleton");
+  }
+
+}
+public class Main{
+  public static void main(String []args){
+    Emp e= Emp.getReference();
+    e.method();
+  }
+}
+op:
+Reference : Emp@1dbd16a6
+Method for singleton
+-----------------------------------------------from version 8 started this-----------------------------------
+class Emp{
+  private static  Emp e = new Emp();
+  public static Emp getReference()
+  {
+    System.out.println("Reference : "+e);
+    return e;
+  }
+  public static void method(String dept){
+    System.out.println("Method for singleton Dept : " +dept);
+  }
+
+}
+public class Main{
+  public static void main(String []args){
+    Emp e= Emp.getReference();
+    e.method("Sales Dept");
+    Emp e1 =Emp.getReference();
+    e1.method("Purchase dept");
+  }
+}
+op:
+Reference : Emp@1dbd16a6
+Method for singleton Dept : Sales Dept
+Reference : Emp@1dbd16a6
+Method for singleton Dept : Purchase dept
+---------------------------------------------------------------------------------------------------
+class Dept{
+  private class Stu{
+    public void print()
+    {
+      System.out.println("Student details");
+    }
+  }
+  void display_stu()
+  {
+    Stu s= new Stu();
+    s.print();
+  }
+}
+public class Main{
+  public static void main(String []args){
+    Dept d= new Dept();
+    d.display_stu();
+  }
+}
+op:
+Student details
+----------------------nested class-------------------------------------------------------
+1) Nested static class doesn’t need reference of Outer class,
+ but Non-static nested class or Inner class requires Outer class reference.
+
+2) Non-static nested class can access both static and non-static members of Outer class. 
+A static class cannot access non-static members of the Outer class. 
+It can access only static members of Outer class.
+------------------------------------------------------------------------------------
+                         m
